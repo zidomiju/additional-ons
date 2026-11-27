@@ -1,0 +1,26 @@
+.unit-report-list th,
+.unit-report-list td{
+    text-align:center !important;
+}
+
+.unit-report-list th[data-name="crane_registration_id"]{
+    width:20% !important;
+}
+
+.unit-report-list th[data-name="start_date"]{
+    width:20% important;
+}
+
+.unit-report-list th[data-name="employee_id"]{
+    width:20% !important;
+}
+
+.unit-report-list th[data-name="job_no"]{
+    width:20% !important;
+}
+
+.unit-report-list th[data-name="button"],
+.unit-report-list td[data-name="button"]{
+    text-align:center !important;
+    width:20% !important;
+}
