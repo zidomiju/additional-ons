@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_purchase_order_list_custom" model="ir.ui.view">
+        <field name="name">view.purchase.order.list.custom</field>
+        <field name="model">purchase.order</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="priority" widget="priority" optional="hide"/>
+                <field name="partner_ref"/>
+                <field name="name" string="Reference"/>
+                <field name="date_approve" optional="hide"/>
+                <field name="partner_id"/>
+                <field name="user_id" widget="many2one_avatar_user" optional="hide"/>
+                <field name="state" widget="badge"/>
+                <field name="currency_id" column_invisible="True"/>
+                <field name="amount_total" widget="monetary" sum="Grand Total" options="{'currency_field':'currency_id'}"/>
+                <field name="invoice_status" widget="badge"/>
+            </list>
+        </field>
+    </record>
+</odoo>

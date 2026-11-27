@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_order_form_approval" model="ir.ui.view">
+        <field name="name">sale.order.form.approval</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header/field[@name='state']" position="before">
+                <field name="approval_can_review" invisible="1"/>
+                <field name="approval_can_approve" invisible="1"/>
+                <field name="approval_can_reject" invisible="1"/>
+                <field name="approval_requires_approver" invisible="1"/>
+
+                <button name="action_submit_for_approval"
+                        type="object"
+                        string="Submit for Approval"
+                        class="btn-primary"
+                        invisible="approval_state != 'draft' or state in ('cancel', 'done') or not approval_requires_approver"/>
+
+                <button name="action_review"
+                        type="object"
+                        string="Review"
+                        class="btn-primary"
+                        groups="custom_approval_matrix.group_approval_category_a,custom_approval_matrix.group_approval_category_b,custom_approval_matrix.group_approval_category_c"
+                        invisible="not approval_can_review or approval_state != 'pending_review'"/>
+
+                <button name="action_approve"
+                        type="object"
+                        string="Approve"
+                        class="btn-primary"
+                        groups="custom_approval_matrix.group_approval_category_a,custom_approval_matrix.group_approval_category_b,custom_approval_matrix.group_approval_category_c"
+                        invisible="not approval_can_approve or approval_state != 'pending_approval'"/>
+
+                <button name="action_open_reject_wizard"
+                        type="object"
+                        string="Reject"
+                        class="btn-secondary"
+                        groups="custom_approval_matrix.group_approval_category_a,custom_approval_matrix.group_approval_category_b,custom_approval_matrix.group_approval_category_c"
+                        invisible="not approval_can_reject"/>
+            </xpath>
+
+            <xpath expr="//header/field[@name='state']" position="after">
+                <field name="approval_state"
+                       widget="statusbar"
+                       statusbar_visible="draft,pending_approval,approved,rejected"
+                       readonly="1"/>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

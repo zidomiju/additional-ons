@@ -1,0 +1,542 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <template id="lika_purchase_request_report">
+
+        <t t-call="web.html_container">
+
+            <t t-foreach="docs" t-as="o">
+
+                <t t-call="web.basic_layout">
+
+                    <style>
+                        * {
+                            font-family: Arial, sans-serif;
+                            box-sizing: border-box;
+                        }
+
+                        body {
+                            font-size: 10px;
+                            color: #000;
+                            margin: 0;
+                            padding: 0;
+                        }
+
+                        .page {
+                            width: 100%;
+                            margin: 0;
+                            padding: 0;
+                        }
+
+                        /* PURCHASE ORDER HEADER */
+
+                        .po-header {
+                            width: 100%;
+                            margin: 0 0 25px 0;
+                            padding: 0;
+                        }
+
+                        .po-header-table {
+                            width: 100%;
+                            border-collapse: collapse;
+                            border: none;
+                        }
+
+                        .po-header-table td {
+                            border: none !important;
+                            vertical-align: top;
+                            padding: 0;
+                        }
+
+                        .po-header,
+                        .po-header table,
+                        .po-header tbody,
+                        .po-header tr,
+                        .po-header td{
+                            border:none !important;
+                        }
+
+
+                        .company-section {
+                            width: 100%;
+                            text-align: left;
+                        }
+
+                        .company-logo {
+                            width: 130px;
+                            height: auto;
+                            vertical-align: middle;
+                            margin-left: -14px;
+                        }
+
+                        .company-text {
+                            display: inline-block;
+                            vertical-align: middle;
+                            line-height: 1.35;
+                            margin-left: -5px;
+                        }
+
+                        .company-name {
+                            font-weight: bold;
+                            font-size: 13px;
+                            margin: 0;
+                            padding: 0;
+                        }
+
+                        .company-address {
+                            font-size: 13px;
+                            margin: 0;
+                            padding: 0;
+                            font-weight: normal;
+                        }
+
+                        .company-web {
+                            color: #3976a8;
+                            text-decoration: underline;
+                            font-size: 13px;
+                            margin: 0;
+                            padding: 0;
+                        }
+
+                        .partner-table{
+                            margin-top:60px !important;
+                            margin-bottom:60px !important;
+                        }
+
+                        .partner-table,
+                        .partner-table table,
+                        .partner-table tbody,
+                        .partner-table tr,
+                        .partner-table td{
+                            border:none !important;
+                        }
+
+                        .vendor-title {
+                            font-weight: bold;
+                            margin: 0 0 5px 0;
+                            padding: 0;
+                            text-align: left;
+                        }
+
+                        .vendor-name {
+                            font-weight: bold;
+                        }
+
+                        .vendor-phone {
+                            font-weight: normal;
+                            margin-top: 8px;
+                            padding: 0;
+                        }
+
+                        /* ==================================================
+                        VENDOR SPACE
+                        ================================================== */
+
+                        .vendor-space {
+                            width: 100%;
+                            height: 10px;
+                            margin: 0;
+                            padding: 0;
+                            line-height: 0;
+                        }
+
+                        /* ORDER TABLE */
+
+                        .po-table {
+                            width: 100%;
+                            border-collapse: collapse;
+                            font-size: 13px;
+                        }
+
+                        .po-table thead {
+                            display: table-header-group;
+                        }
+
+                        .po-table th {
+                            font-weight: bold;
+                            border-top: 1px solid #000;
+                            border-bottom: 1px solid #000;
+                            padding: 7px 5px;
+                            vertical-align: middle;
+                        }
+
+                        .po-table td {
+                            padding: 6px 5px;
+                            vertical-align: top;
+                            border-bottom: 1px solid #ddd;
+                        }
+
+                        .po-table .text-center {
+                            text-align: center;
+                        }
+
+                        .po-table .text-end {
+                            text-align: right;
+                        }
+
+                        .po-table .section-row td {
+                            font-weight: bold;
+                            background-color: #eee;
+                        }
+
+                        .po-table .note-row td {
+                            font-style: italic;
+                        }
+
+                        .po-table,
+                        .po-table table,
+                        .po-table thead,
+                        .po-table tbody,
+                        .po-table tr,
+                        .po-table th,
+                        .po-table td{
+                            border:none !important;
+                        }
+
+                        .po-table th{
+                            border-bottom:1px solid #333 !important;
+                        }
+
+                        .footer {
+                            width: 100%;
+                            margin: 0;
+                            padding: 0;
+                        }
+
+                        .po-footer-right {
+                            width: 100%;
+                            text-align: right;
+                            font-size: 13px;
+                            font-weight: normal;
+                            line-height: 1.2;
+                        }
+                    </style>
+
+                    <div class="page">
+
+                        <!-- COMPANY HEADER -->
+
+                        <div class="po-header">
+
+                            <table class="po-header-table">
+                                <tbody>
+                                    <tr>
+                                        <td>
+                                            <div class="company-section">
+
+                                                <img
+                                                    src="/lika_purchase/static/src/img/logo.png"
+                                                    class="company-logo"
+                                                />
+
+                                                <div class="company-text">
+
+                                                    <div class="company-name">
+                                                        PT Buana Lintas Khatulistiwa (Lika Cranes)
+                                                    </div>
+
+                                                    <div class="company-address">
+                                                        Gedung Kemang 37, 4th Floor
+                                                        <br/>
+                                                        Jalan Kemang Raya No.37
+                                                        <br/>
+                                                        Jakarta Selatan, 12730
+                                                        <br/>
+                                                        Indonesia
+                                                    </div>
+
+                                                    <div class="company-web">
+                                                        www.likacranes.com
+                                                    </div>
+
+                                                </div>
+
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+
+                        </div>
+
+                        <table class="partner-table">
+                            <colgroup>
+                                <col style="width:50%;"/>
+                                <col style="width:50%;"/>
+                            </colgroup>
+
+                            <tbody>
+                                <tr>
+                                    
+                                    <td style="font-size:13px;">
+
+                                        <div style="font-weight:bold;">Shipping address</div>
+
+                                        <!-- Ambil alamat pengiriman -->
+                                        <t t-set="shipping_partner"
+                                        t-value="o.dest_address_id or o.company_id.partner_id"/>
+
+                                        <div t-if="shipping_partner">
+
+                                            <div t-field="shipping_partner.name"/>
+
+                                            <div t-if="shipping_partner.street">
+                                                <span t-field="shipping_partner.street"/>
+                                            </div>
+
+                                            <div t-if="shipping_partner.street2">
+                                                <span t-field="shipping_partner.street2"/>
+                                            </div>
+
+                                            <div>
+                                                <span t-if="shipping_partner.city"
+                                                    t-field="shipping_partner.city"/>
+
+                                                <span t-if="shipping_partner.state_id">
+                                                    <span t-field="shipping_partner.state_id.name"/>
+                                                </span>
+
+                                                <span t-if="shipping_partner.zip">
+                                                    <span t-field="shipping_partner.zip"/>
+                                                </span>
+                                            </div>
+
+                                            <div t-if="shipping_partner.country_id">
+                                                <span t-field="shipping_partner.country_id.name"/>
+                                            </div>
+
+                                            <!-- Phone -->
+                                            <div t-if="shipping_partner.phone">
+                                                <span>☎</span>
+                                                <span t-field="shipping_partner.phone"/>
+                                            </div>
+
+                                        </div>
+
+                                        <div style="margin-top:19px;">
+                                            <span style="font-weight:bold;">Purchase Request Date : </span>
+                                            <span t-field="o.create_date" t-options="'widget':'date'"/>
+                                        </div>
+
+                                    </td>
+
+
+                                    <td style="font-size:13px;">
+                                        <div class="vendor-title">
+                                            Vendor/Supp.
+                                        </div>
+
+                                        <t t-if="o.partner_id.parent_id">
+
+                                            <span
+                                                t-field="o.partner_id.parent_id.name"
+                                                class="vendor-name"
+                                            />
+
+                                            <br/>
+
+                                            <span
+                                                t-field="o.partner_id.parent_id"
+                                                t-options='{
+                                                    "widget": "contact",
+                                                    "fields": ["address"],
+                                                    "no_marker": true
+                                                }'
+                                            />
+
+                                        </t>
+
+                                        <t t-else="">
+
+                                            <span
+                                                t-field="o.partner_id.name"
+                                                class="vendor-name"
+                                            />
+
+                                            <br/>
+
+                                            <span
+                                                t-field="o.partner_id"
+                                                t-options='{
+                                                    "widget": "contact",
+                                                    "fields": ["address"],
+                                                    "no_marker": true
+                                                }'
+                                            />
+
+                                        </t>
+
+                                        <!-- PHONE -->
+
+                                        <div
+                                            class="vendor-phone"
+                                            t-if="
+                                                o.partner_id.parent_id
+                                                and
+                                                o.partner_id.parent_id.phone
+                                            "
+                                        >
+                                            Telp.
+                                            <span
+                                                t-esc="o.partner_id.parent_id.phone"
+                                            />
+
+                                        </div>
+
+                                        <div
+                                            class="vendor-phone"
+                                            t-elif="o.partner_id.phone"
+                                        >
+
+                                            Telp.
+
+                                            <span
+                                                t-esc="o.partner_id.phone"
+                                            />
+                                        </div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <div style="font-size:25px;font-weight:bold;margin-bottom:20px;margin-top:20px;">
+                            Request For Purchase <span t-esc="o.name"/>
+                        </div>
+
+                        <table class="po-table">
+
+                            <thead>
+                                <tr>
+                                    <th name="th_description">
+                                        Description
+                                    </th>
+
+                                    <th name="th_expected_date"
+                                        class="text-center"
+                                        style="width: 22%;">
+                                        Expected Date
+                                    </th>
+
+                                    <th name="th_quantity"
+                                        class="text-end"
+                                        style="width: 20%;">
+                                        Qty
+                                    </th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+
+                                <t t-foreach="o.order_line.filtered(lambda l: l.display_type or l.product_qty != 0)"
+                                t-as="order_line">
+
+                                    <!-- SECTION -->
+                                    <tr t-if="order_line.display_type == 'line_section'"
+                                        style="font-weight: bold; font-style: normal;">
+
+                                        <td colspan="3" id="section">
+                                            <span t-field="order_line.name"/>
+                                        </td>
+
+                                    </tr>
+
+                                    <!-- NOTE -->
+                                    <tr t-elif="order_line.display_type == 'line_note'"
+                                        style="font-weight: normal; font-style: italic;">
+
+                                        <td colspan="3" id="note">
+                                            <span t-field="order_line.name"/>
+                                        </td>
+
+                                    </tr>
+
+                                    <!-- SUBSECTION -->
+                                    <tr t-elif="order_line.display_type == 'line_subsection'"
+                                        style="font-weight: bold; font-style: normal;">
+
+                                        <td colspan="3" id="subsection">
+                                            <span t-field="order_line.name"/>
+                                        </td>
+
+                                    </tr>
+
+                                    <!-- PRODUCT -->
+                                    <tr t-else=""
+                                        style="font-weight: normal; font-style: normal;">
+
+                                        <td id="product">
+
+                                            <!-- Nama Produk: Normal -->
+                                            <span t-esc="order_line.product_id.display_name"/>
+
+                                            <!-- Deskripsi Produk: Italic -->
+                                            <br t-if="order_line.name and order_line.product_id.display_name"/>
+
+                                            <span style="font-style: italic;"
+                                                t-esc="order_line.name.replace(order_line.product_id.display_name, '').strip()"/>
+
+                                        </td>
+
+                                        <td class="text-center">
+                                            <span t-field="order_line.date_planned"
+                                                t-options="{'widget': 'date'}"/>
+                                        </td>
+
+                                        <td class="text-end">
+
+                                            <span t-field="order_line.product_qty"/>
+
+                                            <span t-field="order_line.product_uom_id"
+                                                groups="uom.group_uom"/>
+
+                                            <span t-if="order_line.product_uom_id != order_line.product_id.uom_id"
+                                                class="text-muted small">
+
+                                                <br/>
+
+                                                <span t-field="order_line.product_uom_qty"
+                                                    t-options="{
+                                                        'widget': 'float',
+                                                        'decimal_precision': 'Product Unit'
+                                                    }"/>
+
+                                                <span t-field="order_line.product_id.uom_id"/>
+
+                                            </span>
+
+                                        </td>
+
+                                    </tr>
+
+                                </t>
+
+                            </tbody>
+
+                        </table>
+
+                        <!-- PAGE NUMBER -->
+
+                        <div class="footer">
+
+                            <div class="po-footer-right">
+
+                                Page
+                                <span class="page"/>
+                                of
+                                <span class="topage"/>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </t>
+
+            </t>
+
+        </t>
+
+    </template>
+
+</odoo>

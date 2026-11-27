@@ -1,0 +1,1042 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="lika_purchase_order_report">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+
+                <!-- ==================================================
+                    BASIC LAYOUT
+                    ================================================== -->
+
+                <t t-call="web.basic_layout">
+
+                    <style>
+
+                        /* ==================================================
+                        GLOBAL
+                        ================================================== */
+
+                        * {
+                            font-family: Arial, sans-serif;
+                            box-sizing: border-box;
+                        }
+
+                        body {
+                            font-size: 10px;
+                            color: #000;
+                            margin: 0;
+                            padding: 0;
+                        }
+
+                        .page {
+                            width: 100%;
+                            margin: 0;
+                            padding: 0;
+                        }
+
+                        /* ==================================================
+                        PURCHASE ORDER HEADER
+                        ================================================== */
+
+                        .po-header {
+                            width: 100%;
+                            margin: 0;
+                            padding: 0;
+                        }
+
+                        .po-header-top {
+                            width: 100%;
+                            display: flex;
+                            align-items: flex-start;
+                            margin: 0;
+                            padding: 0;
+                        }
+
+                        /* ==================================================
+                        COMPANY
+                        ================================================== */
+
+                        .company-section {
+                            width: auto;
+                            flex: 0 0 auto;
+                            text-align: left;
+                            padding: 0;
+                            margin: 0;
+                        }
+
+                        .company-logo {
+                            width: 100px;
+                            height: auto;
+                            vertical-align: middle;
+                            margin-left: -19px;
+                        }
+
+                        .company-text {
+                            display: inline-block;
+                            vertical-align: middle;
+                            line-height: 1.35;
+                            margin-left: -5px;
+                        }
+
+                        .company-name {
+                            font-weight: bold;
+                            font-size: 11px;
+                            margin: 0;
+                            padding: 0;
+                        }
+
+                        .company-address {
+                            font-size: 11px;
+                            margin: 0;
+                            padding: 0;
+                            font-weight: normal;
+                        }
+
+                        .company-web {
+                            color: #3976a8;
+                            text-decoration: underline;
+                            font-size: 11px;
+                            margin: 0;
+                            padding: 0;
+                        }
+
+                        /* ==================================================
+                        PURCHASE ORDER INFORMATION
+                        ================================================== */
+
+                        .po-title-section {
+                            width: auto;
+                            flex: 0 0 auto;
+                            margin-left: auto;
+                            text-align: right;
+                            padding: 0;
+                            position: relative;
+                            bottom: 45px;
+                        }
+
+                        .po-title-main {
+                            font-size: 20px;
+                            font-weight: bold;
+                            line-height: 1.1;
+                            margin: 0 0 5px 0;
+                            padding: 0;
+                            white-space: nowrap;
+                        }
+
+                        .po-number {
+                            font-size: 13px;
+                            font-weight: bold;
+                            line-height: 1.2;
+                            margin: 0;
+                            padding: 0;
+                        }
+
+                        .po-date {
+                            font-size: 12px;
+                            margin-top: 2px;
+                            padding: 0;
+                        }
+
+                        .internal-ref {
+                            font-size: 12px;
+                            margin-top:2px;
+                            padding: 0;
+                            font-weight: normal;
+                        }
+
+                        .internal-ref-value{
+                            width:108px;
+                            min-width:108px;
+                            display:inline-block;
+                            text-align:left;
+                            vertical-align:middle;
+                        }
+
+                        /* ==================================================
+                        VENDOR
+                        ================================================== */
+
+                        .vendor-section {
+                            width: 100%;
+                            margin-top: -37px;
+                            padding: 0;
+                        }
+
+                        .vendor-title {
+                            font-weight: bold;
+                            font-size: 13px;
+                            margin: 0 0 5px 0;
+                            padding: 0;
+                            text-align: left;
+                        }
+
+                        .vendor-box {
+                            border: 1px solid #555;
+                            padding: 6px;
+                            width: 53%;
+                            box-sizing: border-box;
+                            line-height: 1.35;
+                            font-size: 13px;
+                            text-align: left;
+                        }
+
+                        .vendor-name {
+                            font-weight: bold;
+                        }
+
+                        .vendor-phone {
+                            font-size: 13px;
+                            font-weight: normal;
+                            margin-top: 8px;
+                            padding: 0;
+                        }
+
+                        /* ==================================================
+                        VENDOR SPACE
+                        ================================================== */
+
+                        .vendor-space {
+                            width: 100%;
+                            height: 10px;
+                            margin: 0;
+                            padding: 0;
+                            line-height: 0;
+                        }
+
+                        /* ==================================================
+                        MAIN ITEM TABLE
+                        ================================================== */
+
+                        .po-table {
+                            width: 100%;
+                            border-collapse: collapse;
+                            table-layout: fixed;
+                            margin-top:20px;
+                            font-size:13px;
+                        }
+
+                        .po-table thead{
+                            display:table-header-group;
+                        }
+
+                        .po-table tbody{
+                            display:table-row-group;
+                        }
+                        
+                        .po-table,
+                        .po-table thead,
+                        .po-table tbody,
+                        .po-table tr,
+                        .po-table td{
+                            border:none !important;
+                        }
+                        .po-table thead{
+                            border-top:1px solid #333 !important;
+                            border-bottom:1px solid #333 !important;
+                        }
+
+                        .po-table .line-total{
+                            border-left:1px solid #333 !important;
+                        }
+
+                        .po-table thead td{
+                            padding-top:3px !important;
+                            padding-bottom:3px !important;
+                        }
+                        .po-table tbody td{
+                            padding:3px 4px !important;
+                            line-height:1.2;
+                            vertical-align:top;
+                        }
+
+                        .po-table .line-no,
+                        .po-table .line-description,
+                        .po-table .line-qty,
+                        .po-table .line-unit,
+                        .po-table .line-unit-price,
+                        .po-table .line-total{
+                            text-align:center;
+                        }
+
+                        .po-table .empty-product-row {
+                            height: 20px;
+                        }
+
+                        .po-table .empty-product-row td {
+                            height: 20px;
+                            padding: 3px 2px;
+                            line-height: 14px;
+                            vertical-align: top;
+                        }
+                        .summary-container {
+                            width: 100%;
+                            border-collapse: collapse;
+                            border-spacing: 0;
+                            table-layout: fixed;
+                            margin: 0;
+                            padding: 0;
+                            border-bottom: 1px solid #555 !important;
+                        }
+
+                        .summary-container tbody,
+                        .summary-container tr,
+                        .summary-container td {
+                            border: none;
+                        }
+
+                        /* ==================================================
+                        SUMMARY SPACER
+                        ================================================== */
+
+                        .summary-spacer {
+                            width: 65%;
+                            padding: 0;
+                            border: none !important;
+                        }
+
+                        /* ==================================================
+                        SUMMARY LABEL
+                        ================================================== */
+
+                        .summary-label {
+                            width: 17%;
+                            text-align: right;
+                            padding: 4px 10px 4px 4px;
+                            white-space: nowrap;
+                            font-size: 13px;
+                            font-weight: normal;
+                            border: none !important;
+                        }
+
+                        /* ==================================================
+                        SUMMARY VALUE
+                        ================================================== */
+
+                        .summary-value {
+                            width: 18%;
+                            text-align: right;
+                            white-space: nowrap;
+                            font-size: 13px;
+                            border-left: 1px solid #555 !important;
+                            border-top: none !important;
+                            border-right: none !important;
+                            border-bottom: none !important;
+                        }
+
+                        /* ==================================================
+                        SUBTOTAL
+                        ================================================== */
+
+                        .summary-subtotal {
+                            page-break-inside: avoid;
+                        }
+
+                        .summary-subtotal .summary-label,
+                        .summary-subtotal .summary-value {
+                            border-top: 1px solid #555 !important;
+                            font-weight: bold;
+                        }
+
+                        .summary-subtotal .summary-value {
+                            border-left: 1px solid #555 !important;
+                        }
+
+                        /* ==================================================
+                        TAX
+                        ================================================== */
+
+                        .summary-tax {
+                            page-break-inside: avoid;
+                        }
+
+                        .summary-tax .summary-label,
+                        .summary-tax .summary-value {
+                            border-top: none !important;
+                            border-bottom: none !important;
+                            font-weight: bold;
+                        }
+
+                        .summary-tax .summary-value {
+                            border-left: 1px solid #555 !important;
+                        }
+
+                        /* ==================================================
+                        TOTAL
+                        ================================================== */
+
+                        .summary-total {
+                            page-break-inside: avoid;
+                        }
+
+                        .summary-total .summary-label,
+                        .summary-total .summary-value {
+                            border-top: 1px solid #555 !important;
+                            font-weight: bold;
+                        }
+
+                        .summary-total .summary-value {
+                            border-left: 1px solid #555 !important;
+                            font-size: 13px;
+                        }
+
+                        /* ==================================================
+                        TERMS AND CONDITIONS
+                        ================================================== */
+
+                        .terms-container {
+                            width: 100%;
+                            margin-top: 10px;
+                            padding: 0;
+                            border: none !important;
+                            font-family: Arial, Helvetica, sans-serif;
+                            font-size: 14px;
+                            line-height: 1.3;
+                        }
+
+                        /* ==================================================
+                        TERMS TITLE
+                        ================================================== */
+
+                        .terms-title {
+                            margin: 15px 0 5px 0;
+                            padding: 0;
+                            font-size: 14px;
+                            font-weight: bold;
+                            text-decoration: underline;
+                            line-height: 1.2;
+                        }
+
+                        /* ==================================================
+                        TERMS TABLE
+                        ================================================== */
+
+                        .terms-table {
+                            width: 100%;
+                            border-collapse: collapse;
+                            border-spacing: 0;
+                            margin-top: 0;
+                            padding: 0;
+                            table-layout: fixed;
+                            border: none !important;
+                        }
+
+                        .terms-table,
+                        .terms-table tbody,
+                        .terms-table tr,
+                        .terms-table td {
+                            border: none !important;
+                        }
+
+                        /* ==================================================
+                        TERMS LABEL
+                        ================================================== */
+
+                        .terms-table .terms-label {
+                            width: 130px;
+                            padding: 0;
+                            margin: 0;
+                            font-family: Arial;
+                            font-size: 14px;
+                            font-weight: bold;
+                            line-height: 1.3;
+                            text-align: left;
+                            vertical-align: top;
+                            white-space: nowrap;
+                        }
+
+                        /* ==================================================
+                        TERMS SEPARATOR
+                        ================================================== */
+
+                        .terms-table .terms-separator {
+                            width: 15px;
+                            padding: 0;
+                            margin: 0;
+                            font-family: Arial;
+                            font-size: 14px;
+                            font-weight: normal;
+                            line-height: 1.3;
+                            text-align: center;
+                            vertical-align: top;
+                        }
+
+                        /* ==================================================
+                        TERMS VALUE
+                        ================================================== */
+
+                        .terms-table .terms-value {
+                            width: auto;
+                            padding: 0;
+                            margin: 0;
+                            font-family: Arial;
+                            font-size: 14px;
+                            font-weight: normal;
+                            line-height: 1.3;
+                            text-align: left;
+                            vertical-align: top;
+                        }
+
+                        /* =================================================
+                        TERMS ROW
+                        ================================================== */
+
+                        .terms-table tr {
+                            page-break-inside: avoid;
+                        }
+
+                        /* ==================================================
+                        NOTES
+                        ================================================== */
+
+                        .notes {
+                            font-size: 13px;
+                            font-weight: bold;
+                            margin-top: 60px;
+                        }
+
+                        /* ==================================================
+                        FOOTER
+                        ================================================== */
+
+                        .footer {
+                            width: 100% !important;
+                            margin: 0 !important;
+                            padding: 0 !important;
+                        }
+
+                        .po-footer-right {
+                            width: 100% !important;
+                            margin: 0 !important;
+                            padding: 0 !important;
+                            font-size: 11px !important;
+                            font-weight: normal !important;
+                            line-height: 1.2 !important;
+                        }
+
+                    </style>
+
+                    <!-- ==================================================
+                        PAGE
+                        ================================================== -->
+
+                    <div class="page">
+
+                        <!-- ==================================================
+                            PURCHASE ORDER HEADER
+                            ================================================== -->
+
+                        <div class="po-header">
+
+                            <div class="po-header-top">
+
+                                <!-- ==================================================
+                                    COMPANY
+                                    ================================================== -->
+
+                                <div class="company-section">
+
+                                    <img
+                                        t-att-src="'%s/lika_purchase/static/src/img/logo.png' % web_base_url"
+                                        class="company-logo"
+                                    />
+
+                                    <div class="company-text">
+
+                                        <div class="company-name">
+                                            PT Buana Lintas Khatulistiwa (Lika Cranes)
+                                        </div>
+
+                                        <div class="company-address">
+                                            Gedung Kemang 37, 4th Floor
+                                            <br/>
+                                            Jalan Kemang Raya No.37
+                                            <br/>
+                                            Jakarta Selatan, 12730
+                                            <br/>
+                                            Indonesia
+                                        </div>
+
+                                        <div class="company-web">
+                                            www.likacranes.com
+                                        </div>
+
+                                    </div>
+
+                                </div>
+
+
+                                <!-- ==================================================
+                                    PURCHASE ORDER
+                                    ================================================== -->
+
+                                <div class="po-title-section">
+
+                                    <div class="po-title-main">
+                                        PURCHASE ORDER
+                                    </div>
+
+                                    <div class="po-number">
+                                        <span t-field="o.name"/>
+                                    </div>
+
+                                    <div class="po-date">
+                                        <span
+                                            t-field="o.date_approve"
+                                            t-options='{
+                                                "widget": "date",
+                                                "format": "dd-MMM-yyyy"
+                                            }'
+                                        />
+                                    </div>
+
+                                    <div class="internal-ref">
+                                        Internal ref.:
+
+                                        <span class="internal-ref-value">
+                                            <span t-if="o.project_number" t-field="o.project_number"/>  
+
+                                            <span t-else="">
+                                                -
+                                            </span>
+                                        </span>
+                                        
+                                    </div>
+                                </div>
+
+                            </div>
+
+
+                            <!-- ==================================================
+                                VENDOR
+                                ================================================== -->
+
+                            <div class="vendor-section">
+
+                                <div class="vendor-title">
+                                    Vendor/Supp.
+                                </div>
+
+                                <div class="vendor-box">
+
+                                    <t t-if="o.partner_id.parent_id">
+
+                                        <span
+                                            t-field="o.partner_id.parent_id.name"
+                                            class="vendor-name"
+                                        />
+
+                                        <br/>
+
+                                        <span
+                                            t-field="o.partner_id.parent_id"
+                                            t-options='{
+                                                "widget": "contact",
+                                                "fields": ["address"],
+                                                "no_marker": true
+                                            }'
+                                        />
+
+                                    </t>
+
+                                    <t t-else="">
+
+                                        <span
+                                            t-field="o.partner_id.name"
+                                            class="vendor-name"
+                                        />
+
+                                        <br/>
+
+                                        <span
+                                            t-field="o.partner_id"
+                                            t-options='{
+                                                "widget": "contact",
+                                                "fields": ["address"],
+                                                "no_marker": true
+                                            }'
+                                        />
+
+                                    </t>
+
+                                    <!-- PHONE -->
+
+                                    <div
+                                        class="vendor-phone"
+                                        t-if="
+                                            o.partner_id.parent_id
+                                            and
+                                            o.partner_id.parent_id.phone
+                                        "
+                                    >
+                                        Telp.
+                                        <span
+                                            t-esc="o.partner_id.parent_id.phone"
+                                        />
+
+                                    </div>
+
+                                    <div
+                                        class="vendor-phone"
+                                        t-elif="o.partner_id.phone"
+                                    >
+
+                                        Telp.
+
+                                        <span
+                                            t-esc="o.partner_id.phone"
+                                        />
+                                    </div>
+
+                                    <!-- VENDOR REFERENCE -->
+
+                                    <div
+                                        t-if="o.partner_ref"
+                                        style="font-weight: normal; font-style: italic;"
+                                    >
+                                        Ref. #
+                                        <span t-field="o.partner_ref"/>
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                            <!-- ==================================================
+                                VENDOR SPACE
+                                ================================================== -->
+
+                            <div class="vendor-space"></div>
+
+                        </div>
+
+                        <!-- ==================================================
+                            ITEM TABLE
+                            ================================================== -->
+
+                        <t t-set="used_rows"
+                        t-value="len(o.order_line.filtered(
+                            lambda l: l.display_type in ('line_section', 'line_note')
+                            or l.product_id
+                        ))"/>
+
+                        <t t-set="max_rows"
+                            t-value="used_rows + 5 if used_rows > 41 else (41 if used_rows > 21 else 21)"/>
+
+                        <!-- Hitung jumlah baris kosong -->
+                        <t t-set="empty_rows"
+                        t-value="max(0, max_rows - used_rows)"/>
+                        
+                        <table class="po-table">
+
+                            <t
+                                t-set="currency_symbol"
+                                t-value="(o.currency_id.symbol or '').replace('Â', '').replace('\xa0', ' ').strip()"
+                            />
+
+                            <t
+                                t-set="currency_decimals"
+                                t-value="o.currency_id.decimal_places or 2"
+                            />
+
+                            <colgroup>  
+                                <col style="width:5%;"/>
+                                <col style="width:45%;"/>
+                                <col style="width:6%"/>
+                                <col style="width:9%;"/>
+                                <col style="width:17%;"/>
+                                <col style="width:18%;"/>
+                            </colgroup>
+
+                            <thead>
+                                <tr>
+                                    <td class="line-no" style="font-weight:bold;">No.</td>
+                                    <td class="line-description" style="font-weight:bold;">Description</td>
+                                    <td class="line-qty" style="font-weight:bold;">Qty</td>
+                                    <td class="line-unit" style="font-weight:bold;">Unit</td>
+                                    <td class="line-unit-price" style="font-weight:bold;">Unit Price</td>
+                                    <td class="line-total" style="font-weight:bold;">Total</td>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+                                <t t-set="product_counter" t-value="0"/>
+
+                                <t t-foreach="o.order_line" t-as="line">
+                                    <tr>
+
+                                        <t t-if="line.display_type =='line_section'">
+                                            <td colspan="2" style="font-weight:bold;">
+                                                <span t-esc="line.name or ''"/>
+                                            </td>
+                                            <td class="line-qty"></td>
+                                            <td class="line-unit"></td>
+                                            <td class="line-unit-price"></td>
+                                            <td class="line-total"></td>
+                                        </t>
+
+                                        <t t-elif="line.display_type =='line_note'">  
+                                            <td class="line-no"></td>
+                                            <td class="line-description" style="font-style:italic;text-align:left;">   
+                                                <span t-esc="line.name or '-'"/>
+                                            </td>
+                                            <td class="line-qty"></td>
+                                            <td class="line-unit"></td>
+                                            <td class="line-unit-price"></td>
+                                            <td class="line-total"></td>
+                                        </t>
+
+                                        <t t-elif="line.product_id">
+                                            <td class="line-no">
+                                                <t t-set="product_counter"
+                                                    t-value="product_counter + 1"/>
+                                                <span t-esc="product_counter"/>)
+                                            </td>
+
+                                            <td class="line-description" style="text-align:left;">
+                                                
+                                                <div t-if="line.product_id.default_code">
+                                                    <span t-esc="line.product_id.default_code"/> - 
+                                                    <span t-esc="line.product_id.name"/>
+                                                </div>
+                                                <div t-else="">
+                                                    <span t-esc="line.product_id.name"/>
+                                                </div>
+
+                                                <t t-if="line.name
+                                                        and line.name != line.product_id.name
+                                                        and '\n' in line.name">
+                                                    <div style="text-align:left;font-style:italic;">
+                                                        <span t-esc="line.name.split('\n', 1)[1]"/>
+                                                    </div>
+                                                </t>
+                                            </td>
+
+                                            <td class="line-qty">
+                                                <span t-esc="'{:g}'.format(line.product_qty)"/>
+                                            </td>
+
+                                            <td class="line-unit">
+                                                <span t-esc="line.product_uom_id.name"/>
+                                            </td>
+
+                                            <td class="line-unit-price" style="text-align:right;">
+                                                <span t-esc="'{:,.2f}'.format(round(line.price_unit,2))"/>
+                                            </td>
+
+                                            <td class="line-total" style="text-align:right">
+                                                <span t-esc="'%s %s' % (
+                                                    currency_symbol,
+                                                    '{:,.0f}'.format(line.price_subtotal)
+                                                )"/>
+                                            </td>
+                                        </t>
+                                    </tr>
+                                </t>
+
+                                <t t-foreach="range(empty_rows)" t-as="empty_row">
+
+                                    <tr class="empty-product-row">
+                                        <td class="line-no">&#160;</td>
+                                        <td class="line-description">&#160;</td>
+                                        <td class="line-qty">&#160;</td>
+                                        <td class="line-unit">&#160;</td>
+                                        <td class="line-unit-price">&#160;</td>
+                                        <td class="line-total">&#160;</td>
+
+                                    </tr>
+
+                                </t>
+                            </tbody>
+                           
+                        </table>
+                        <!-- ==================================================
+                            SUMMARY
+                            ================================================== -->
+                        <table class="summary-container">
+                            <tbody>
+                                <!-- SUBTOTAL -->
+                                <tr class="summary-subtotal">
+                                    <td class="summary-spacer"></td>
+                                    <td class="summary-label">
+                                        Subtotal
+                                    </td>
+                                    <td class="summary-value">
+                                        <span t-esc="'%s %s' % (
+                                        currency_symbol,
+                                        '{:,.2f}'.format(o.amount_untaxed)
+                                            )"/>
+                                    </td>
+                                </tr>
+                                <!-- TAX -->
+                                <t
+                                    t-if="
+                                        o.tax_totals
+                                        and
+                                        o.tax_totals.get('subtotals')
+                                    "
+                                >
+                                    <t
+                                        t-foreach="
+                                            o.tax_totals.get('subtotals', [])
+                                        "
+                                        t-as="subtotal"
+                                    >
+                                        <t
+                                            t-foreach="
+                                                subtotal.get('tax_groups', [])
+                                            "
+                                            t-as="tax_group"
+                                        >
+                                            <tr class="summary-tax">
+                                                <td class="summary-spacer"></td>
+                                                <td class="summary-label">
+                                                    <span
+                                                        t-esc="
+                                                            tax_group.get('tax_group_name')
+                                                            or tax_group.get('group_name')
+                                                            or tax_group.get('name')
+                                                            or 'Tax'
+                                                        "
+                                                    />
+                                                </td>
+                                                <td class="summary-value">
+                                                    <span t-esc="'%s %s' % (
+                                                        currency_symbol,
+                                                        '{:,.2f}'.format(
+                                                            tax_group.get('tax_amount_currency', 0.0)
+                                                        )
+                                                        )"/>
+                                                </td>
+                                            </tr>
+                                        </t>
+                                    </t>
+                                </t>
+                                <!-- FALLBACK TAX -->
+                                <t
+                                    t-if="
+                                        not o.tax_totals
+                                        and
+                                        o.amount_tax
+                                    "
+                                >
+                                    <tr class="summary-tax">
+                                        <td class="summary-spacer"></td>
+                                        <td class="summary-label">
+                                            Tax
+                                        </td>
+                                        <td class="summary-value">
+                                            <span t-esc="'%s %s' % (
+                                            currency_symbol,
+                                            '{:,.2f}'.format(o.amount_tax)
+                                                )"/>
+                                        </td>
+                                    </tr>
+                                </t>
+                                <!-- TOTAL -->
+                                <tr class="summary-total">
+                                    <td class="summary-spacer"></td>
+                                    <td class="summary-label">
+                                        Total
+                                    </td>
+                                    <td class="summary-value">
+                                        <span t-esc="'%s %s' % (
+                                            currency_symbol,
+                                            '{:,.2f}'.format(o.amount_total)
+                                            )"/>
+
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <!-- ==================================================
+                            TERMS AND CONDITIONS
+                            ================================================== -->
+                        <div class="terms-container">
+                            <div class="terms-title">
+                                TERM AND CONDITIONS:
+                            </div>
+                            <table class="terms-table">
+                                <tbody>
+                                    <tr>
+                                        <td class="terms-label">
+                                            Delivery point
+                                        </td>
+                                        <td class="terms-separator">
+                                            :
+                                        </td>
+                                        <td class="terms-value">
+                                            <t t-if="o.delivery_address">
+                                                <span
+                                                    t-field="o.delivery_address"
+                                                />
+                                            </t>
+                                            <t t-else="">
+                                                -
+                                            </t>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td class="terms-label">
+                                            Payment term
+                                        </td>
+                                        <td class="terms-separator">
+                                            :
+                                        </td>
+                                        <td class="terms-value">
+                                            <t t-if="o.payment_term_id">
+                                                <span
+                                                    t-field="o.payment_term_id"
+                                                />
+                                            </t>
+                                            <t t-else="">
+                                                -
+                                            </t>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td class="terms-label">
+                                            Invoicing
+                                        </td>
+                                        <td class="terms-separator">
+                                            :
+                                        </td>
+                                        <td class="terms-value">
+                                            - Original Invoice and Receipt
+                                            <br/>
+                                            - Original Tax Invoice/ Faktur Pajak (if any)
+                                            <br/>
+                                            - Copy Purchase Order
+                                            <br/>
+                                            - Copy Delivery Order/BAST
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <!-- ==================================================
+                            NOTES
+                            ================================================== -->
+                        <div class="notes">
+                            This document is computer-generated. No signature or company stamp is required.
+                        </div>
+                    </div>
+                    <!-- ==================================================
+                        FOOTER
+                        NO TABLE
+                        ================================================== -->
+                    <div class="footer">
+                        <div class="po-footer-right">
+                            <span style="font-size: 13px !important;">
+                                Page
+                                <span class="page"/>
+                                of
+                                <span class="topage"/>
+                            </span>
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

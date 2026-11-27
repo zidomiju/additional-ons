@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_custom_approval_matrix_rule_list" model="ir.ui.view">
+        <field name="name">custom.approval.matrix.rule.tree</field>
+        <field name="model">custom.approval.matrix.rule</field>
+        <field name="arch" type="xml">
+            <list string="Approval Matrix Rules">
+                <field name="name"/>
+                <field name="model_name"/>
+                <field name="document_class"/>
+                <field name="creator_category"/>
+                <field name="approval_mode"/>
+                <field name="currency_id" column_invisible="1"/>
+                <field name="min_amount" widget="monetary"/>
+                <field name="max_amount" widget="monetary"/>
+                <field name="category_a_action"/>
+                <field name="category_b_action"/>
+                <field name="category_c_action"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_custom_approval_matrix_rule_form" model="ir.ui.view">
+        <field name="name">custom.approval.matrix.rule.form</field>
+        <field name="model">custom.approval.matrix.rule</field>
+        <field name="arch" type="xml">
+            <form string="Approval Matrix Rule">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="model_name" placeholder="e.g. sale.order"/>
+                            <field name="document_class" placeholder="any"/>
+                            <field name="creator_category"/>
+                            <field name="approval_mode"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                            <field name="currency_id"/>
+                        </group>
+                        <group>
+                            <field name="min_amount"/>
+                            <field name="max_amount"/>
+                        </group>
+                    </group>
+                    <group string="Category Actions">
+                        <group string="Category A">
+                            <field name="category_a_action"/>
+                            <field name="category_a_can_create"/>
+                        </group>
+                        <group string="Category B">
+                            <field name="category_b_action"/>
+                            <field name="category_b_can_create"/>
+                        </group>
+                        <group string="Category C">
+                            <field name="category_c_action"/>
+                            <field name="category_c_can_create"/>
+                        </group>
+                        <group string="Category D">
+                            <field name="category_d_can_create"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_custom_approval_matrix_rule" model="ir.actions.act_window">
+        <field name="name">Approval Matrix Rules</field>
+        <field name="res_model">custom.approval.matrix.rule</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Create an approval matrix rule</p>
+            <p>Rules match a model and amount range and define the actions for categories A, B and C.</p>
+        </field>
+    </record>
+
+</odoo>
